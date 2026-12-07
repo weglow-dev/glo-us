@@ -33,22 +33,23 @@ export function launchEventActive(now: number = Date.now()): boolean {
 
 /** 기간 프로모션 — 이 창 안에서만 promoPrice 가 결제가가 된다.
  *  종료 시각이 지나면 결제·화면 모두 자동으로 일반 판매가로 돌아간다.
- *  2026-10 프로모션: 10/16 ~ 10/30(금) 24:00 KST */
+ *  2026-12 프로모션: 12/7 ~ 12/31(목) 24:00 KST
+ *  (이전: 2026-10 프로모션 10/16 ~ 10/30) */
 export const PROMO = {
-  label: "10월 프로모션",
-  startsAt: Date.parse("2026-10-16T00:00:00+09:00"),
-  endsAt: Date.parse("2026-10-31T00:00:00+09:00"),
+  label: "12월 프로모션",
+  startsAt: Date.parse("2026-12-07T00:00:00+09:00"),
+  endsAt: Date.parse("2027-01-01T00:00:00+09:00"),
   /** 내부용 마감 표기 — 고객 화면에는 마감일을 노출하지 않는다 */
-  endLabel: "10월 30일(금) 자정",
-  shortEnd: "10/30",
+  endLabel: "12월 31일(목) 자정",
+  shortEnd: "12/31",
   /** 고객 화면 종료 안내 */
   publicNote: "한정 수량 소진 시 종료",
   /** 이벤트 수량 (전 판매 채널 합산, 운영 추정치) — 판매 속도가 달라지면 여기만 고친다 */
   stockTotal: 1000,
   /** 오픈 시점 남은 수량 — stockFrom 부터 선형으로 줄어 종료 시각에 0 */
-  stockAtStart: 762,
+  stockAtStart: 432,
   /** 수량 감소 시작 시각 (사이트 오픈 시점) */
-  stockFrom: Date.parse("2026-10-16T18:20:00+09:00"),
+  stockFrom: Date.parse("2026-12-07T18:00:00+09:00"),
 } as const;
 
 export function promoActive(now: number = Date.now()): boolean {
