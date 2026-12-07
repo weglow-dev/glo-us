@@ -11,6 +11,8 @@ import {
 import {
   OPTIONS,
   PRODUCT,
+  PROMO,
+  promoActive,
   getOption,
   currentPrice,
   formatPct,
@@ -94,6 +96,8 @@ export default function CheckoutClient({
   const amount = opt.price - usePoints;
   const regularAmount = opt.months * PRODUCT.regularPrice;
   const discount = Math.round((1 - opt.price / regularAmount) * 1000) / 10;
+  // 주문 요약 뱃지 문구 — 회차 > 기간 프로모션(PROMO 창 안) > 기본
+  const badgeLabel = round ? "프로모션 혜택가" : promoActive() ? PROMO.label : "런칭 할인";
 
   // Prefill from the signed-in Kakao account (nickname only — phone/address
   // aren't shared by Kakao without extra approved consent scopes).
@@ -457,7 +461,7 @@ export default function CheckoutClient({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <span className="inline-block rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wide text-cream">
-              {round ? "프로모션 혜택가" : "런칭 할인"} {formatPct(discount)}
+              {badgeLabel} {formatPct(discount)}
             </span>
             <p className="mt-2 font-sans text-xl text-ink">{PREORDER_NAME}</p>
             <p className="mt-1 text-sm text-ink-mute">
